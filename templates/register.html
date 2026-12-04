@@ -1,0 +1,9 @@
+{% extends "base.html" %}{% block title %}Register | EduLibrary{% endblock %}
+{% block content %}<section class="auth-wrap"><form class="auth-card" method="POST">
+<h2>Create an Account</h2><p class="muted center">Join our learning platform</p>
+<label>Full Name</label><input name="full_name" placeholder="Enter your name" required>
+<label>Email</label><input type="email" name="email" placeholder="Enter your email" required>
+<label>Select Role</label><select name="role"><option>Student</option><option>Teacher</option></select>
+<label>Password</label><input type="password" name="password" minlength="6" placeholder="At least 6 characters" required>
+<button class="btn primary full">Register</button><p class="center">Already have an account? <a href="{{ url_for('login') }}">Login here</a></p>
+</form></section>{% endblock %}

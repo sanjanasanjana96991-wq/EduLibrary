@@ -1,0 +1,21 @@
+{% extends "base.html" %}{% block title %}Student Dashboard{% endblock %}
+{% block content %}<div class="dashboard-layout"><aside class="sidebar"><h3>Student Menu</h3><a class="active" href="{{ url_for('student_dashboard') }}">▦ Dashboard</a><a href="{{ url_for('library') }}">▤ Library</a><a href="{{ url_for('quiz_list') }}">☑ Quizzes</a><a href="{{ url_for('progress') }}">▥ My Progress</a><a href="{{ url_for('logout') }}">⇥ Logout</a></aside>
+<section class="dash-main"><h1>Welcome, {{name}}!</h1><p class="muted">Let's learn something new today.</p>
+<form class="searchbar" action="{{ url_for('library') }}"><input name="q" placeholder="⌕  Search for books, notes, videos..."><button class="btn primary">Search</button></form>
+<div class="tile-grid"><a class="tile pink" href="{{ url_for('library') }}"><span>📕</span><h3>Books</h3><p>Read e-books<br>and notes</p></a><a class="tile mint" href="{{ url_for('library') }}"><span>▶️</span><h3>Videos</h3><p>Watch learning<br>videos</p></a><a class="tile yellow" href="{{ url_for('quiz_list') }}"><span>📝</span><h3>Quizzes</h3><p>Test your knowledge</p></a><a class="tile lavender" href="{{ url_for('progress') }}"><span>📊</span><h3>My Progress</h3><p>View your quiz<br>scores</p></a></div>
+<h2>Recent Learning Materials</h2><div class="resource-grid">{% for m in materials %}<article class="resource"><b>{{ m.title }}</b><small>{{ m.subject }} · {{ m.class_name }}</small><a href="{{ url_for('uploaded_file', filename=m.filename) }}" target="_blank">View material ↗</a></article>{% else %}<p class="muted">No materials uploaded yet.</p>{% endfor %}</div>
+</section></div>{% endblock %}
+<!-- Study Guides Section -->
+<section class="study-guides">
+    <h2>Study Guides</h2>
+
+    <div class="guide-card">
+        <h3>Class 6 - Mathematics</h3>
+        <p>Kannada Medium</p>
+
+        <a href="{{ url_for('static', filename='guides/class6/6th Kannada Maths Part 1 2026-27.pdf') }}"
+           target="_blank">
+            View Textbook
+        </a>
+    </div>
+</section>

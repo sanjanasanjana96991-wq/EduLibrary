@@ -1,0 +1,2 @@
+{% extends "base.html" %}{% block title %}Quizzes{% endblock %}
+{% block content %}<section class="page-wrap"><h1>Available Quizzes</h1><div class="resource-grid">{% for q in quizzes %}<article class="resource"><span class="pdf-icon">?</span><b>{{ q.title }}</b><small>{{ q.class_name }} · {{ q.subject }}</small><a class="btn primary small" href="{{ url_for('take_quiz', quiz_id=q.id) }}">Start Quiz</a></article>{% else %}<p class="muted">No quizzes available yet.</p>{% endfor %}</div></section>{% endblock %}

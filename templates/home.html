@@ -1,0 +1,30 @@
+{% extends "base.html" %}{% block title %}EduLibrary | Home{% endblock %}
+{% block content %}
+<section class="reference-home-hero">
+  <div class="reference-home-copy">
+    <h1>Digital Library and<br>Interactive Learning Platform<br>for Government Schools</h1>
+    <p>Access books, notes, educational videos and quizzes for better learning. Learn anytime, anywhere!</p>
+    <div class="hero-buttons">
+      <a class="btn primary" href="{{ url_for('register') }}">Get Started</a>
+      <a class="btn outline" href="{{ url_for('about') }}">Learn More</a>
+    </div>
+  </div>
+  <div class="reference-home-art">
+    <img src="{{ url_for('static', filename='images/home-student.png') }}" alt="Student reading a learning book with educational icons">
+  </div>
+</section>
+<section class="reference-feature-grid">
+  <a class="reference-feature" href="{{ url_for('library') }}">
+    <span class="reference-feature-icon books-icon">📖</span>
+    <span><strong>Books</strong><small>Access e-books<br>and notes</small></span>
+  </a>
+  <a class="reference-feature" href="{{ url_for('library', material_type='Video') }}">
+    <span class="reference-feature-icon videos-icon">▶</span>
+    <span><strong>Videos</strong><small>Watch educational<br>videos</small></span>
+  </a>
+  <a class="reference-feature" href="{{ url_for('quiz_list') }}">
+    <span class="reference-feature-icon quizzes-icon">☑</span>
+    <span><strong>Quizzes</strong><small>Test your knowledge</small></span>
+  </a>
+</section>
+{% endblock %}

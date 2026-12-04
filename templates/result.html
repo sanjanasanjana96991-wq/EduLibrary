@@ -1,0 +1,2 @@
+{% extends "base.html" %}{% block title %}Quiz Result{% endblock %}
+{% block content %}<section class="result-card"><div class="trophy">🏆</div><h1>Quiz Completed!</h1><p>Your Score</p><div class="score">{{ score }} / {{ total }}</div><p>{% if score == total %}Excellent work!{% elif score >= total/2 %}Great job! Keep learning!{% else %}Good effort! Keep practising!{% endif %}</p><a class="btn outline" href="{{ url_for('quiz_list') }}">Try Another Quiz</a><a class="btn primary" href="{{ url_for('student_dashboard') }}">Back to Dashboard</a></section>{% endblock %}

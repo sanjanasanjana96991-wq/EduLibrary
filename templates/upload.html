@@ -1,0 +1,8 @@
+{% extends "base.html" %}{% block title %}Upload Material{% endblock %}
+{% block content %}<section class="form-page"><form class="form-card" method="POST" enctype="multipart/form-data"><h2>Upload Learning Material</h2>
+<label>Title</label><input name="title" placeholder="Enter material title" required>
+<div class="two-col"><label>Class<select name="class_name">{% for c in range(1,13) %}<option>Class {{ c }}</option>{% endfor %}</select></label><label>Subject<select name="subject">{% for s in ['Mathematics','Science','English','Social Science','Computer Basics','Kannada'] %}<option>{{ s }}</option>{% endfor %}</select></label></div>
+<label>Material Type<select name="material_type"><option>Book/Note (PDF)</option><option>Video</option><option>Document</option><option>Link</option></select></label>
+<label>Upload File</label><input type="file" name="file" accept=".pdf,.mp4,.ppt,.pptx,.doc,.docx,.txt,.jpg,.png" required><small class="muted">Allowed: PDF, video, documents and images. Maximum 50 MB.</small>
+<label>Description</label><textarea name="description" placeholder="Enter a short description (optional)"></textarea>
+<button class="btn primary full">Upload</button></form></section>{% endblock %}

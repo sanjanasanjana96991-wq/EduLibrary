@@ -1,0 +1,2 @@
+{% extends "base.html" %}{% block title %}My Progress{% endblock %}
+{% block content %}<section class="page-wrap"><h1>My Progress</h1>{% for a in attempts %}<article class="resource"><b>Quiz #{{ a.quiz_id }}</b><p>Score: {{ a.score }} / {{ a.total }}</p><small>{{ a.taken_at.strftime('%d %b %Y, %I:%M %p') }}</small></article>{% else %}<p class="muted">You have not attempted any quizzes yet.</p>{% endfor %}</section>{% endblock %}

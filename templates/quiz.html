@@ -1,0 +1,3 @@
+{% extends "base.html" %}{% block title %}{{ quiz.title }}{% endblock %}
+{% block content %}<section class="quiz-card"><div class="quiz-heading"><div><h1>{{ quiz.title }}</h1><p class="muted">{{ quiz.class_name }} · {{ quiz.subject }}</p></div><span class="timer">◷ Time: 10:00</span></div>
+<form method="POST">{% for q in questions %}{% set q_index = loop.index0 %}<fieldset class="question"><legend>{{ loop.index }}. {{ q.question }}</legend>{% for option in q.options %}<label class="option"><input type="radio" name="answer_{{ q_index }}" value="{{ loop.index0 }}" required> {{ ['A','B','C','D'][loop.index0] }}. {{ option }}</label>{% endfor %}</fieldset>{% endfor %}<button class="btn primary">Submit Quiz</button></form></section>{% endblock %}
